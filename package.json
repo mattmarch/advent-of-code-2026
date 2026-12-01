@@ -5,7 +5,8 @@
   "private": true,
   "scripts": {
     "typecheck": "bun check",
-    "fetch": "bun fetch-input.ts"
+    "fetch": "bun fetch-input.ts",
+    "new": "bun new-day.ts"
   },
   "devDependencies": {
     "@types/bun": "latest"
