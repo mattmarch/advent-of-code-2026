@@ -9,9 +9,13 @@
     "new": "bun new-day.ts"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "@types/lodash": "^4.17.28"
   },
   "peerDependencies": {
     "typescript": "^7"
+  },
+  "dependencies": {
+    "lodash": "^4.18.1"
   }
 }

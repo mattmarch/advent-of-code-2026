@@ -7,7 +7,7 @@ if (!session) {
 
 const day = today();
 
-const path = `inputs/day${String(day).padStart(2, "0")}`;
+const path = `inputs/day${String(day).padStart(2, "0")}.txt`;
 
 if (await Bun.file(path).exists()) {
   throw new Error(`${path} already exists`);
