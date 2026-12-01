@@ -4,7 +4,8 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "typecheck": "bun check"
+    "typecheck": "bun check",
+    "fetch": "bun fetch-input.ts"
   },
   "devDependencies": {
     "@types/bun": "latest"
