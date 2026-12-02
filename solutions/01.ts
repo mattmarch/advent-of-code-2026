@@ -1,22 +1,21 @@
-import { countBy, sortBy, take, takeRight, toPairs } from "lodash";
+import { product } from "./shared";
 
 const input = await Bun.file("inputs/day01.txt").text();
-const lines = input.trimEnd().split("\n");
+const lines = input.trimEnd().split("\n").map(Number);
 
-const idsByMostCommon = (lines: string[]) => {
-  const counts = toPairs(countBy(lines));
-  const orderedCounts = sortBy(counts, (pair) => -pair[1]);
-  return orderedCounts.map((pair) => Number(pair[0]));
+const idsByMostCommon = (lines: number[]) =>
+  [...Map.groupBy(lines, (l) => l)]
+    .toSorted(([, a], [, b]) => b.length - a.length)
+    .map(([id]) => id);
+
+const part1 = (lines: number[]) => {
+  const top3 = idsByMostCommon(lines).slice(0, 3);
+  return product(top3);
 };
 
-const part1 = (lines: string[]) => {
-  const top3 = take(idsByMostCommon(lines), 3);
-  return top3.reduce((a, b) => a * b);
-};
-
-const part2 = (lines: string[]) => {
-  const bottom3 = takeRight(idsByMostCommon(lines), 3);
-  return bottom3.reduce((a, b) => a * b);
+const part2 = (lines: number[]) => {
+  const bottom3 = idsByMostCommon(lines).slice(-3);
+  return product(bottom3);
 };
 
 console.log("Day 01");

@@ -5,17 +5,13 @@
   "private": true,
   "scripts": {
     "typecheck": "bun check",
-    "fetch": "bun fetch-input.ts",
-    "new": "bun new-day.ts"
+    "fetch": "bun helpers/fetch-input.ts",
+    "new": "bun helpers/new-day.ts"
   },
   "devDependencies": {
-    "@types/bun": "latest",
-    "@types/lodash": "^4.17.28"
+    "@types/bun": "latest"
   },
   "peerDependencies": {
     "typescript": "^7"
-  },
-  "dependencies": {
-    "lodash": "^4.18.1"
   }
 }
